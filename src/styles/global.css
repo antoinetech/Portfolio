@@ -378,11 +378,6 @@ html[data-mode='cyber'] .job.side-dev { opacity: 0.5; }
   transition: border-color 0.2s;
 }
 .thm:hover { border-color: var(--accent); }
-.thm-badge {
-  flex: none; width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center;
-  font-family: var(--mono); font-weight: 500; font-size: 1.1rem;
-  background: var(--accent); color: var(--on-accent);
-}
 .thm strong { display: block; font-size: 1.15rem; }
 .thm-sub { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
 .other-side {
@@ -402,8 +397,48 @@ html[data-mode='cyber'] .job.side-dev { opacity: 0.5; }
 .project:first-child { border-top: 0; padding-top: 0; }
 .project h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-stretch: 115%; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 8px; }
 .project p { color: var(--muted); max-width: 52ch; }
-.project .stack { margin-top: 12px; font-family: var(--meta-font); font-size: 0.85rem; color: var(--accent); }
+.project .stack { margin-top: 14px; }
 .p-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.p-actions:has(.company-logo) { align-self: center; }
+
+/* ---------- Logos ---------- */
+.logo { flex: none; width: 1.15em; height: 1.15em; object-fit: contain; }
+.logo-mono { display: inline-block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.logo-letter {
+  display: inline-grid; place-items: center; border-radius: 4px;
+  border: 1px solid currentColor; font: 600 0.7em/1 var(--mono); text-transform: uppercase;
+}
+html[data-mode='dev'] .invert-dev,
+html[data-mode='cyber'] .invert-cyber { filter: invert(1); }
+
+.group li { display: flex; align-items: center; gap: 0.45em; }
+.group li .logo { width: 0.9em; height: 0.9em; }
+
+/* Logos d'entreprise sur fond blanc : leurs couleurs restent lisibles sur les deux thèmes */
+.company-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 168px; height: 56px; padding: 12px 18px; margin-bottom: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+}
+.company-logo .logo { width: 100%; height: 100%; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-family: var(--meta-font); font-size: 0.85rem; color: var(--ink);
+}
+.project .stack { gap: 8px; }
+.tools { margin-top: 36px; }
+.tools h3 { font-family: var(--meta-font); font-size: 0.88rem; font-weight: 500; color: var(--muted); margin-bottom: 14px; }
+
+.thm .thm-badge { flex: none; width: 76px; height: 84px; }
+.thm .thm-logo { width: 96px; height: 56px; margin-left: auto; }
+.edu-list .company-logo { margin-bottom: 12px; }
+.project .company-logo { margin-bottom: 0; align-self: center; }
+.project .company-logo, .edu-list .company-logo { height: 72px; padding: 8px 14px; }
+.cert .cert-logo { display: block; width: 104px; height: 88px; object-position: left center; margin-bottom: 12px; }
+.contact-links a { display: inline-flex; align-items: center; gap: 10px; }
 
 /* ============================================================
    Labo, en construction
@@ -475,7 +510,7 @@ html[data-mode='cyber'] .job.side-dev { opacity: 0.5; }
 .mail:hover { color: var(--ink); }
 .contact-links { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .contact-links a {
-  display: inline-block; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--line);
+  padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--line);
   font-weight: 600; text-decoration: none;
 }
 .contact-links a:hover { border-color: var(--ink); }
@@ -526,6 +561,7 @@ html[data-mode='cyber'] .job.side-dev { opacity: 0.5; }
   .job { grid-template-columns: 1fr; gap: 8px; }
   .facts { grid-template-columns: 1fr; }
   .skill-groups { grid-template-columns: 1fr; }
+  .thm .thm-logo { display: none; }
   .project { grid-template-columns: 1fr; align-items: start; }
   .p-actions { justify-content: flex-start; }
   .demos li { flex-direction: column; align-items: flex-start; }

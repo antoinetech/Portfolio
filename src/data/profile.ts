@@ -44,7 +44,7 @@ export const about = {
     { k: { fr: 'Basé à', en: 'Based in' }, v: { fr: 'Nice (06), France', en: 'Nice, France' } },
     { k: { fr: 'Langues', en: 'Languages' }, v: { fr: 'Anglais C1 (5 mois aux États-Unis), espagnol A2', en: 'English C1 (5 months in the US), Spanish A2' } },
     { k: { fr: 'Qualités', en: 'Strengths' }, v: { fr: 'Esprit d’analyse, autonomie, travail en équipe, adaptabilité', en: 'Analytical mind, autonomy, teamwork, adaptability' } },
-    { k: { fr: 'En dehors', en: 'Outside work' }, v: { fr: 'Rugby, piano, moto', en: 'Rugby, piano, motorcycling' } },
+    { k: { fr: 'En dehors', en: 'Outside work' }, v: { fr: 'Rugby, piano, moto, tennis, musculation, padel', en: 'Rugby, piano, motorcycling, tennis, fitness, padel' } },
   ],
 };
 
@@ -97,7 +97,7 @@ export const skills = {
   dev: {
     heading: { fr: 'Ce que je sais construire', en: 'What I build with' },
     groups: [
-      { name: { fr: 'Langages', en: 'Languages' }, items: ['C', 'C++', 'Python', 'TypeScript'] as (string | L)[] },
+      { name: { fr: 'Langages', en: 'Languages' }, items: ['C', 'C++', 'Python', 'TypeScript', 'Bash'] as (string | L)[] },
       { name: { fr: 'Web et mobile', en: 'Web & mobile' }, items: ['React', 'Flutter', 'Node.js', 'MongoDB'] },
       { name: { fr: 'Outils', en: 'Tooling' }, items: ['Linux', 'Git', 'GitHub', 'Docker', 'Power BI'] },
     ],
@@ -109,6 +109,7 @@ export const skills = {
       { name: { fr: 'Défensif', en: 'Defensive' }, items: [{ fr: 'Analyse des logs', en: 'Log analysis' }, { fr: 'Rapports d’audit', en: 'Audit reports' }, { fr: 'Sensibilisation', en: 'Security awareness' }] },
       { name: { fr: 'Entraînement', en: 'Practice' }, items: ['CTF Ph0wn', 'MEGA CTF', { fr: 'CTF interne Enedis', en: 'Enedis internal CTF' }, { fr: 'Labs TryHackMe', en: 'TryHackMe labs' }] },
     ],
+    tools: ['Nmap', 'Burp Suite', 'Metasploit', 'Wireshark', 'Hydra', 'Gobuster', 'sqlmap', 'John the Ripper', 'Hashcat', 'BloodHound', 'Kali Linux'],
   },
 };
 
@@ -117,6 +118,7 @@ export type Project = {
   name: string | L;
   text: L;
   stack: string[];
+  logo?: string; // nom défini dans logos.ts
   code?: string;
   demo: boolean; // true = une démo est prévue dans le labo
 };
@@ -161,6 +163,7 @@ export const projects: Project[] = [
   {
     side: 'cyber',
     name: 'CTF Ph0wn',
+    logo: 'Ph0wn',
     text: { fr: 'Compétition de sécurité dédiée aux objets connectés.', en: 'Security competition dedicated to connected devices.' },
     stack: [],
     demo: false,
@@ -175,6 +178,7 @@ export const projects: Project[] = [
   {
     side: 'cyber',
     name: { fr: 'CTF interne Enedis', en: 'Enedis internal CTF' },
+    logo: 'Enedis',
     text: { fr: 'Capture the flag organisé en interne chez Enedis.', en: 'Capture the flag run internally at Enedis.' },
     stack: [],
     demo: false,
@@ -199,6 +203,7 @@ export const lab = [
 export const education = [
   {
     name: 'Epitech Nice',
+    logo: 'Epitech',
     what: { fr: 'Bac+5, titre Expert en ingénierie logicielle (en cours)', en: 'Master’s level, Software Engineering Expert degree (in progress)' },
     dates: '2022 – 2027',
   },
@@ -210,6 +215,6 @@ export const education = [
 ];
 
 export const certs = [
-  { name: 'PT1, Junior Penetration Tester', by: 'TryHackMe', when: { fr: 'Déc. 2026, web, réseau et AD', en: 'Dec 2026, web, network and AD' }, url: links.tryhackme },
-  { name: 'Google Cybersecurity', by: 'Google', when: { fr: 'Professional Certificate', en: 'Professional Certificate' } },
+  { name: 'PT1, Junior Penetration Tester', by: 'TryHackMe', logo: 'PT1', when: { fr: 'Déc. 2026, web, réseau et AD', en: 'Dec 2026, web, network and AD' }, url: links.tryhackme },
+  { name: 'Google Cybersecurity', by: 'Google', logo: 'Google Cybersecurity', when: { fr: 'Professional Certificate', en: 'Professional Certificate' } },
 ];

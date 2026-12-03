@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import T from '../components/T.astro';
+import Logo from '../components/Logo.astro';
 import { hero, about, jobs, skills, projects, lab, education, certs, links } from '../data/profile';
 
 const base = import.meta.env.BASE_URL;
@@ -133,7 +134,7 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
               <p><T t={about.availability} /></p>
               <div class="actions">
                 <a class="btn btn-solid" href={`mailto:${links.email}`}><T t={{ fr: 'M’écrire', en: 'Email me' }} /></a>
-                <a class="btn" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href={links.linkedin} target="_blank" rel="noopener"><Logo name="LinkedIn" />LinkedIn</a>
               </div>
             </div>
             <dl class="facts">
@@ -161,7 +162,7 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                 <p class="when"><T t={j.dates} />{j.note && <span class="note"><T t={j.note} /></span>}</p>
                 <div>
                   <p class="tag">{j.side === 'dev' ? 'Dev' : 'Cyber'}</p>
-                  <h3>{j.company}</h3>
+                  <h3 class="company"><span class="company-logo"><Logo name={j.company} alt={j.company} /></span></h3>
                   <p class="role"><T t={j.role} /></p>
                   <ul>{j.points.map((p) => <li><T t={p} /></li>)}</ul>
                 </div>
@@ -185,17 +186,24 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                   {skills[side].groups.map((g) => (
                     <div class="group">
                       <h3><T t={g.name} /></h3>
-                      <ul>{g.items.map((i) => <li><T t={i} /></li>)}</ul>
+                      <ul>{g.items.map((i) => <li>{typeof i === 'string' && <Logo name={i} fallback={i === 'Power BI'} />}<T t={i} /></li>)}</ul>
                     </div>
                   ))}
                 </div>
                 {side === 'cyber' && (
+                  <div class="tools">
+                    <h3><T t={{ fr: 'Outils', en: 'Tools' }} /></h3>
+                    <ul class="chips">{skills.cyber.tools.map((t) => <li><Logo name={t} fallback />{t}</li>)}</ul>
+                  </div>
+                )}
+                {side === 'cyber' && (
                   <a class="thm" href={links.tryhackme} target="_blank" rel="noopener">
-                    <span class="thm-badge">PT1</span>
+                    <Logo name="PT1" class="thm-badge" />
                     <span>
                       <strong><T t={{ fr: 'Mon profil TryHackMe', en: 'My TryHackMe profile' }} /></strong>
                       <span class="thm-sub"><T t={{ fr: 'Junior Penetration Tester, certifié en décembre 2026. Mes labs et ma progression sont publics.', en: 'Junior Penetration Tester, certified December 2026. My labs and progress are public.' }} /></span>
                     </span>
+                    <Logo name="TryHackMe" class="thm-logo" />
                   </a>
                 )}
                 <button type="button" class="other-side" data-set-mode={side === 'dev' ? 'cyber' : 'dev'}>
@@ -225,9 +233,10 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                 <div class="p-main">
                   <h3><T t={p.name} /></h3>
                   <p><T t={p.text} /></p>
-                  {p.stack.length > 0 && <p class="stack">{p.stack.join('  /  ')}</p>}
+                  {p.stack.length > 0 && <ul class="stack chips">{p.stack.map((s) => <li><Logo name={s} />{s}</li>)}</ul>}
                 </div>
                 <div class="p-actions">
+                  {p.logo && <span class="company-logo"><Logo name={p.logo} /></span>}
                   {p.demo && (
                     <a class="btn btn-soon" href="#labo">
                       <T t={{ fr: 'Tester', en: 'Try it' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span>
@@ -235,6 +244,7 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                   )}
                   {p.code && (
                     <a class="btn" href={p.code} target="_blank" rel="noopener">
+                      <Logo name={p.side === 'cyber' ? 'TryHackMe icon' : 'GitHub'} />
                       {p.side === 'cyber' ? <T t={{ fr: 'Voir le profil', en: 'View profile' }} /> : <T t={{ fr: 'Voir le code', en: 'View code' }} />}
                     </a>
                   )}
@@ -284,6 +294,7 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
             <ul class="edu-list">
               {education.map((e) => (
                 <li>
+                  {e.logo && <span class="company-logo"><Logo name={e.logo} /></span>}
                   <h3><T t={e.name} /></h3>
                   <p><T t={e.what} /></p>
                   {e.dates && <p class="when">{e.dates}</p>}
@@ -292,7 +303,8 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
             </ul>
             <ul class="edu-list certs">
               {certs.map((c) => (
-                <li>
+                <li class="cert">
+                  <Logo name={c.logo} class="cert-logo" />
                   <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h3>
                   <p>{c.by}</p>
                   <p class="when"><T t={c.when} /></p>
@@ -309,8 +321,8 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
           <h2><T t={{ fr: 'Parlons de votre équipe', en: 'Let’s talk about your team' }} /></h2>
           <a class="mail" href={`mailto:${links.email}`}>{links.email}</a>
           <ul class="contact-links">
-            <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href={links.tryhackme} target="_blank" rel="noopener">TryHackMe</a></li>
+            <li><a href={links.linkedin} target="_blank" rel="noopener"><Logo name="LinkedIn" />LinkedIn</a></li>
+            <li><a href={links.tryhackme} target="_blank" rel="noopener"><Logo name="TryHackMe icon" />TryHackMe</a></li>
           </ul>
         </div>
       </section>

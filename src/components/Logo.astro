@@ -1,0 +1,23 @@
+---
+// Affiche le logo associé à un nom. Décoratif par défaut : le nom est écrit à côté.
+// Avec "alt", le logo remplace le texte et il est lu par les lecteurs d'écran.
+import { logos } from '../data/logos';
+interface Props { name: string; alt?: string; fallback?: boolean; class?: string }
+const { name, alt = '', fallback = false, class: cls } = Astro.props;
+const logo = logos[name];
+const dir = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}logos/`;
+---
+{logo ? (
+  logo.mono ? (
+    <span class:list={['logo', 'logo-mono', cls]} style={`--src: url("${dir}${logo.src}")`} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}></span>
+  ) : logo.srcCyber ? (
+    <Fragment>
+      <img class:list={['logo', 'only-dev', cls]} src={dir + logo.src} alt={alt} />
+      <img class:list={['logo', 'only-cyber', cls]} src={dir + logo.srcCyber} alt={alt} />
+    </Fragment>
+  ) : (
+    <img class:list={['logo', logo.invert && `invert-${logo.invert}`, cls]} src={dir + logo.src} alt={alt} />
+  )
+) : (
+  fallback && <span class:list={['logo', 'logo-letter', cls]} aria-hidden="true">{name[0]}</span>
+)}

@@ -1,0 +1,7 @@
+---
+// Affiche un texte bilingue : les deux langues sont dans la page, le CSS masque celle qui n'est pas choisie.
+import type { L } from '../data/profile';
+interface Props { t: L | string }
+const { t } = Astro.props;
+---
+{typeof t === 'string' ? t : <Fragment><span data-l="fr">{t.fr}</span><span data-l="en" lang="en">{t.en}</span></Fragment>}

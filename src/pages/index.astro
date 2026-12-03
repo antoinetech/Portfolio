@@ -1,0 +1,331 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import T from '../components/T.astro';
+import { hero, about, jobs, skills, projects, lab, education, certs, links } from '../data/profile';
+
+const base = import.meta.env.BASE_URL;
+const ogImage = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : `${base}og.jpg`;
+const devCount = projects.filter((p) => p.side === 'dev').length;
+const cyberCount = projects.filter((p) => p.side === 'cyber').length;
+---
+<!doctype html>
+<html lang="fr" data-lang="fr" data-mode="dev">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antoine Bernard, développeur logiciel et pentester junior</title>
+    <meta name="description" content="Portfolio d'Antoine Bernard, étudiant en 5e année à Epitech Nice : développement logiciel (Python, C/C++, TypeScript) et cybersécurité (certifié PT1)." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Antoine Bernard, développeur logiciel et pentester junior" />
+    <meta property="og:description" content="Développement Python, C/C++ et TypeScript. Pentest web, réseau et Active Directory. Disponible en stage de mars à août 2027." />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={`${base}avatar.png`} />
+    <link rel="preload" as="image" href={`${base}antoine.webp`} />
+    <script is:inline>
+      // Applique la langue et le côté avant l'affichage, pour éviter un flash.
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search), s = {};
+        try { s.mode = localStorage.getItem('mode'); s.lang = localStorage.getItem('lang'); } catch (e) {}
+        var mode = q.get('mode') || s.mode || 'dev';
+        var lang = q.get('lang') || s.lang || ((navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en');
+        d.dataset.mode = mode === 'cyber' ? 'cyber' : 'dev';
+        d.dataset.lang = lang === 'en' ? 'en' : 'fr';
+        d.lang = d.dataset.lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#profil"><T t={{ fr: 'Aller au contenu', en: 'Skip to content' }} /></a>
+
+    <header class="topbar">
+      <a class="mark" href="#top" aria-label="Antoine Bernard">AB</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#parcours"><T t={{ fr: 'Parcours', en: 'Experience' }} /></a>
+        <a href="#competences"><T t={{ fr: 'Compétences', en: 'Skills' }} /></a>
+        <a href="#projets"><T t={{ fr: 'Projets', en: 'Projects' }} /></a>
+        <a href="#labo"><T t={{ fr: 'Labo', en: 'Lab' }} /></a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="controls">
+        <div class="switch mode-switch" role="group" aria-label="Côté affiché">
+          <button type="button" data-set-mode="dev">Dev</button>
+          <button type="button" data-set-mode="cyber">Cyber</button>
+        </div>
+        <div class="switch lang-switch" role="group" aria-label="Langue / Language">
+          <button type="button" data-set-lang="fr" lang="fr">FR</button>
+          <button type="button" data-set-lang="en" lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO : deux versions superposées, révélées de part et d'autre d'une ligne qu'on fait glisser -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="layer layer-dev">
+          <div class="hero-grid">
+            <div class="facet facet-dev">
+              <p class="facet-title"><T t={hero.dev.title} /></p>
+              <p class="facet-text"><T t={hero.dev.text} /></p>
+              <a class="btn" href="#competences" data-set-mode="dev"><T t={{ fr: 'Voir le côté dev', en: 'See the dev side' }} /></a>
+            </div>
+            <figure class="portrait portrait-dev">
+              <img src={`${base}antoine.webp`} width="640" height="800" alt="Portrait d'Antoine Bernard" />
+              <span class="sel-label" aria-hidden="true">antoine.webp 640 × 800</span>
+              <span class="h h1" aria-hidden="true"></span><span class="h h2" aria-hidden="true"></span><span class="h h3" aria-hidden="true"></span><span class="h h4" aria-hidden="true"></span>
+            </figure>
+            <div></div>
+          </div>
+          <h1 class="hero-name" id="hero-name"><span>Antoine</span> <span>Bernard</span></h1>
+        </div>
+
+        <div class="layer layer-cyber">
+          <div class="hero-grid">
+            <div></div>
+            <figure class="portrait portrait-cyber" aria-hidden="true">
+              <img src={`${base}antoine.webp`} width="640" height="800" alt="" />
+              <span class="scan"></span>
+              <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span>
+            </figure>
+            <div class="facet facet-cyber">
+              <p class="prompt" aria-hidden="true"><span class="typed" data-text={hero.cyber.prompt}>{hero.cyber.prompt}</span><span class="caret"></span></p>
+              <p class="facet-title"><T t={hero.cyber.title} /></p>
+              <p class="facet-text"><T t={hero.cyber.text} /></p>
+              <a class="btn" href="#competences" data-set-mode="cyber"><T t={{ fr: 'Voir le côté cyber', en: 'See the cyber side' }} /></a>
+            </div>
+          </div>
+          <p class="hero-name" aria-hidden="true"><span>Antoine</span> <span>Bernard</span></p>
+        </div>
+
+        <div class="seam" role="slider" tabindex="0" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" aria-label="Dev ↔ Cyber">
+          <span class="knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p class="drag-hint"><T t={hero.drag} /></p>
+      </section>
+
+      <!-- Version mobile des deux facettes -->
+      <section class="facets-mobile" aria-label="Dev et cyber">
+        <div class="fm fm-dev">
+          <p class="facet-title"><T t={hero.dev.title} /></p>
+          <p class="facet-text"><T t={hero.dev.text} /></p>
+          <a class="btn" href="#competences" data-set-mode="dev"><T t={{ fr: 'Voir le côté dev', en: 'See the dev side' }} /></a>
+        </div>
+        <div class="fm fm-cyber">
+          <p class="prompt" aria-hidden="true">{hero.cyber.prompt}</p>
+          <p class="facet-title"><T t={hero.cyber.title} /></p>
+          <p class="facet-text"><T t={hero.cyber.text} /></p>
+          <a class="btn" href="#competences" data-set-mode="cyber"><T t={{ fr: 'Voir le côté cyber', en: 'See the cyber side' }} /></a>
+        </div>
+      </section>
+
+      <!-- PROFIL -->
+      <section class="section" id="profil">
+        <div class="wrap split">
+          <h2><T t={{ fr: 'En bref', en: 'In short' }} /></h2>
+          <div class="content">
+            <p class="statement"><T t={about.statement} /></p>
+            <div class="avail">
+              <p><T t={about.availability} /></p>
+              <div class="actions">
+                <a class="btn btn-solid" href={`mailto:${links.email}`}><T t={{ fr: 'M’écrire', en: 'Email me' }} /></a>
+                <a class="btn" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+              </div>
+            </div>
+            <dl class="facts">
+              {about.facts.map((f) => (
+                <div><dt><T t={f.k} /></dt><dd><T t={f.v} /></dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARCOURS -->
+      <section class="section" id="parcours">
+        <div class="wrap split">
+          <div>
+            <h2><T t={{ fr: 'Parcours', en: 'Experience' }} /></h2>
+            <p class="side-note">
+              <span class="only-dev"><T t={{ fr: 'Les expériences dev sont mises en avant.', en: 'Dev experience is highlighted.' }} /></span>
+              <span class="only-cyber"><T t={{ fr: 'Les expériences cyber sont mises en avant.', en: 'Cyber experience is highlighted.' }} /></span>
+            </p>
+          </div>
+          <ol class="timeline content">
+            {jobs.map((j) => (
+              <li class={`job side-${j.side}`}>
+                <p class="when"><T t={j.dates} />{j.note && <span class="note"><T t={j.note} /></span>}</p>
+                <div>
+                  <p class="tag">{j.side === 'dev' ? 'Dev' : 'Cyber'}</p>
+                  <h3>{j.company}</h3>
+                  <p class="role"><T t={j.role} /></p>
+                  <ul>{j.points.map((p) => <li><T t={p} /></li>)}</ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- COMPÉTENCES -->
+      <section class="section" id="competences">
+        <div class="wrap split">
+          <h2>
+            <span class="only-dev"><T t={skills.dev.heading} /></span>
+            <span class="only-cyber"><T t={skills.cyber.heading} /></span>
+          </h2>
+          <div class="content">
+            {(['dev', 'cyber'] as const).map((side) => (
+              <div class={`skills only-${side}`}>
+                <div class="skill-groups">
+                  {skills[side].groups.map((g) => (
+                    <div class="group">
+                      <h3><T t={g.name} /></h3>
+                      <ul>{g.items.map((i) => <li><T t={i} /></li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+                {side === 'cyber' && (
+                  <a class="thm" href={links.tryhackme} target="_blank" rel="noopener">
+                    <span class="thm-badge">PT1</span>
+                    <span>
+                      <strong><T t={{ fr: 'Mon profil TryHackMe', en: 'My TryHackMe profile' }} /></strong>
+                      <span class="thm-sub"><T t={{ fr: 'Junior Penetration Tester, certifié en décembre 2026. Mes labs et ma progression sont publics.', en: 'Junior Penetration Tester, certified December 2026. My labs and progress are public.' }} /></span>
+                    </span>
+                  </a>
+                )}
+                <button type="button" class="other-side" data-set-mode={side === 'dev' ? 'cyber' : 'dev'}>
+                  {side === 'dev'
+                    ? <T t={{ fr: 'Voir aussi le côté cyber', en: 'Also see the cyber side' }} />
+                    : <T t={{ fr: 'Voir aussi le côté dev', en: 'Also see the dev side' }} />}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJETS -->
+      <section class="section" id="projets">
+        <div class="wrap split">
+          <div>
+            <h2><T t={{ fr: 'Projets', en: 'Projects' }} /></h2>
+            <div class="switch big-switch" role="group" aria-label="Filtrer les projets">
+              <button type="button" data-set-mode="dev"><T t={{ fr: `Dev (${devCount})`, en: `Dev (${devCount})` }} /></button>
+              <button type="button" data-set-mode="cyber"><T t={{ fr: `Cyber (${cyberCount})`, en: `Cyber (${cyberCount})` }} /></button>
+            </div>
+          </div>
+          <ul class="projects content">
+            {projects.map((p) => (
+              <li class={`project only-${p.side}`}>
+                <div class="p-main">
+                  <h3><T t={p.name} /></h3>
+                  <p><T t={p.text} /></p>
+                  {p.stack.length > 0 && <p class="stack">{p.stack.join('  /  ')}</p>}
+                </div>
+                <div class="p-actions">
+                  {p.demo && (
+                    <a class="btn btn-soon" href="#labo">
+                      <T t={{ fr: 'Tester', en: 'Try it' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span>
+                    </a>
+                  )}
+                  {p.code && (
+                    <a class="btn" href={p.code} target="_blank" rel="noopener">
+                      {p.side === 'cyber' ? <T t={{ fr: 'Voir le profil', en: 'View profile' }} /> : <T t={{ fr: 'Voir le code', en: 'View code' }} />}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- LABO (en construction) -->
+      <section class="lab" id="labo" aria-labelledby="lab-title">
+        <div class="tape" aria-hidden="true"><span>{'EN CONSTRUCTION    UNDER CONSTRUCTION    '.repeat(6)}</span></div>
+        <div class="wrap split lab-inner">
+          <div>
+            <h2 id="lab-title"><T t={{ fr: 'Labo', en: 'Lab' }} /></h2>
+            <p class="lab-status"><span class="dot" aria-hidden="true"></span><T t={{ fr: 'En construction', en: 'Under construction' }} /></p>
+          </div>
+          <div class="content">
+            <p class="lab-lead"><T t={{ fr: 'Bientôt, vous pourrez lancer certains de mes projets directement ici, dans votre navigateur, sans rien installer.', en: 'Soon you’ll be able to run some of my projects right here in your browser, with nothing to install.' }} /></p>
+            <div class="lab-grid">
+              <ul class="demos">
+                {lab.map((d) => (
+                  <li>
+                    <div>
+                      <h3><T t={d.name} /></h3>
+                      <p><T t={d.how} /></p>
+                    </div>
+                    <button type="button" class="btn" disabled aria-disabled="true"><T t={{ fr: 'Lancer', en: 'Run' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span></button>
+                  </li>
+                ))}
+              </ul>
+              <div class="term" aria-hidden="true">
+                <div class="term-bar"><i></i><i></i><i></i><span>lab.antoine</span></div>
+                <pre set:html={lab.map((d, i) => `<span class="ps">$</span> ${d.cmd}\n<span class="out">${['▓▓▓▓▓▓▓░░░░░  build 58 %', '▓▓▓▓░░░░░░░░  build 31 %', '▓▓▓▓▓▓▓▓▓░░░  build 74 %', '░░░░░░░░░░░░  pending'][i]}</span>\n`).join('') + '<span class="ps">$</span> <span class="caret"></span>'} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMATION & CERTIFICATIONS -->
+      <section class="section" id="formation">
+        <div class="wrap split">
+          <h2><T t={{ fr: 'Formation et certifications', en: 'Education and certifications' }} /></h2>
+          <div class="content edu">
+            <ul class="edu-list">
+              {education.map((e) => (
+                <li>
+                  <h3><T t={e.name} /></h3>
+                  <p><T t={e.what} /></p>
+                  {e.dates && <p class="when">{e.dates}</p>}
+                </li>
+              ))}
+            </ul>
+            <ul class="edu-list certs">
+              {certs.map((c) => (
+                <li>
+                  <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h3>
+                  <p>{c.by}</p>
+                  <p class="when"><T t={c.when} /></p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <div class="wrap">
+          <h2><T t={{ fr: 'Parlons de votre équipe', en: 'Let’s talk about your team' }} /></h2>
+          <a class="mail" href={`mailto:${links.email}`}>{links.email}</a>
+          <ul class="contact-links">
+            <li><a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href={links.tryhackme} target="_blank" rel="noopener">TryHackMe</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>© 2026 Antoine Bernard, Nice</p>
+        <p><T t={{ fr: 'Site fait avec Astro', en: 'Built with Astro' }} /></p>
+      </div>
+    </footer>
+
+    <script>
+      import { initSite } from '../scripts/site';
+      initSite();
+    </script>
+  </body>
+</html>

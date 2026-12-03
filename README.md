@@ -40,6 +40,4 @@ La section « Labo » est marquée « en construction ». Pour ajouter une vraie
 
 ## Mise en ligne
 
-Le plus simple : connecter ce dépôt à Vercel, Netlify ou Cloudflare Pages
-(commande de build `npm run build`, dossier `dist`).
-Une fois le nom de domaine choisi, renseigne-le dans `astro.config.mjs` (`site`) pour que l'aperçu des liens partagés affiche bien la photo.
+Mis en ligne via Github gratuitement.

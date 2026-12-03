@@ -9,6 +9,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/antoine-bernard',
   tryhackme: 'https://tryhackme.com/p/antoine.bernard',
   area: 'https://github.com/antoinetech/AREA-project',
+  jardineo: 'https://jardineo.eu',
 };
 
 export const hero = {
@@ -121,6 +122,7 @@ export type Project = {
   logo?: string; // nom défini dans logos.ts
   code?: string;
   demo: boolean; // true = une démo est prévue dans le labo
+  live?: string; // adresse de la version en ligne : le bouton "Tester" y mène
 };
 
 export const projects: Project[] = [
@@ -130,6 +132,7 @@ export const projects: Project[] = [
     text: { fr: 'Application mobile de gestion de jardin, mon projet de fin d’études à Epitech.', en: 'Garden management mobile app, my Epitech final-year project.' },
     stack: ['Flutter', 'TypeScript', 'MongoDB'],
     demo: true,
+    live: links.jardineo,
   },
   {
     side: 'dev',
@@ -196,7 +199,7 @@ export const projects: Project[] = [
 export const lab = [
   { name: { fr: 'Ray tracer en direct', en: 'Live ray tracer' }, how: { fr: 'C++ compilé en WebAssembly', en: 'C++ compiled to WebAssembly' }, cmd: 'run raytracer --wasm' },
   { name: { fr: 'Solveur de labyrinthe', en: 'Maze solver' }, how: { fr: 'C compilé en WebAssembly', en: 'C compiled to WebAssembly' }, cmd: 'run maze --size 41' },
-  { name: { fr: 'Jardineo, version web', en: 'Jardineo, web version' }, how: { fr: 'Build Flutter web', en: 'Flutter web build' }, cmd: 'open jardineo' },
+  { name: { fr: 'Jardineo, version web', en: 'Jardineo, web version' }, how: { fr: 'Build Flutter web', en: 'Flutter web build' }, cmd: 'open jardineo', url: links.jardineo },
   { name: { fr: 'Mini CTF', en: 'Mini CTF' }, how: { fr: 'Un terminal pour trouver le flag', en: 'A terminal to find the flag' }, cmd: 'nc lab.antoine 1337' },
 ];
 

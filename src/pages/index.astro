@@ -237,7 +237,9 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                 </div>
                 <div class="p-actions">
                   {p.logo && <span class="company-logo"><Logo name={p.logo} /></span>}
-                  {p.demo && (
+                  {p.live ? (
+                    <a class="btn" href={p.live} target="_blank" rel="noopener"><T t={{ fr: 'Tester', en: 'Try it' }} /></a>
+                  ) : p.demo && (
                     <a class="btn btn-soon" href="#labo">
                       <T t={{ fr: 'Tester', en: 'Try it' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span>
                     </a>
@@ -273,13 +275,15 @@ const cyberCount = projects.filter((p) => p.side === 'cyber').length;
                       <h3><T t={d.name} /></h3>
                       <p><T t={d.how} /></p>
                     </div>
-                    <button type="button" class="btn" disabled aria-disabled="true"><T t={{ fr: 'Lancer', en: 'Run' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span></button>
+                    {d.url
+                      ? <a class="btn" href={d.url} target="_blank" rel="noopener"><T t={{ fr: 'Lancer', en: 'Run' }} /></a>
+                      : <button type="button" class="btn" disabled aria-disabled="true"><T t={{ fr: 'Lancer', en: 'Run' }} /><span class="soon"><T t={{ fr: 'bientôt', en: 'soon' }} /></span></button>}
                   </li>
                 ))}
               </ul>
               <div class="term" aria-hidden="true">
                 <div class="term-bar"><i></i><i></i><i></i><span>lab.antoine</span></div>
-                <pre set:html={lab.map((d, i) => `<span class="ps">$</span> ${d.cmd}\n<span class="out">${['▓▓▓▓▓▓▓░░░░░  build 58 %', '▓▓▓▓░░░░░░░░  build 31 %', '▓▓▓▓▓▓▓▓▓░░░  build 74 %', '░░░░░░░░░░░░  pending'][i]}</span>\n`).join('') + '<span class="ps">$</span> <span class="caret"></span>'} />
+                <pre set:html={lab.map((d, i) => `<span class="ps">$</span> ${d.cmd}\n<span class="out">${d.url ? `→ ${new URL(d.url).host}` : ['▓▓▓▓▓▓▓░░░░░  build 58 %', '▓▓▓▓░░░░░░░░  build 31 %', '', '░░░░░░░░░░░░  pending'][i]}</span>\n`).join('') + '<span class="ps">$</span> <span class="caret"></span>'} />
               </div>
             </div>
           </div>

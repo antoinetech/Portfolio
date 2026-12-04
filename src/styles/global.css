@@ -498,6 +498,11 @@ html[data-mode='cyber'] .invert-cyber { filter: invert(1); }
 .edu-list p { color: var(--muted); }
 .edu-list .when { font-family: var(--meta-font); font-size: 0.88rem; margin-top: 4px; }
 
+/* La colonne du titre s'élargit pour que « certifications » ne touche pas le contenu */
+@media (min-width: 861px) {
+  #formation .split { grid-template-columns: minmax(min-content, 4fr) minmax(0, 8fr); }
+}
+
 /* Contact */
 .contact { text-align: left; }
 .contact h2 { font-size: clamp(2.4rem, 6vw, 5rem); max-width: 14ch; }

@@ -22,7 +22,7 @@ npm run dev        # http://localhost:4321
 | Mise en page                             | `src/pages/index.astro`         |
 | Couleurs, polices, styles                | `src/styles/global.css`         |
 | Bascule dev/cyber, langue, ligne du hero | `src/scripts/site.ts`           |
-| Photo, aperçu de lien, favicon           | `public/antoine.webp`, `public/og.jpg`, `public/avatar.png` |
+| Photo, aperçu de lien, favicon           | `public/antoine.webp`, `public/og.jpg`, `public/favicon.svg` et `favicon.png` |
 
 Chaque texte s'écrit en deux langues : `{ fr: '…', en: '…' }`.
 

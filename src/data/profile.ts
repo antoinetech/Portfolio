@@ -43,7 +43,7 @@ export const about = {
   },
   facts: [
     { k: { fr: 'Basé à', en: 'Based in' }, v: { fr: 'Nice (06), France', en: 'Nice, France' } },
-    { k: { fr: 'Langues', en: 'Languages' }, v: { fr: 'Anglais C1 (5 mois aux États-Unis), espagnol A2', en: 'English C1 (5 months in the US), Spanish A2' } },
+    { k: { fr: 'Langues', en: 'Languages' }, v: { fr: 'Anglais C1 (5 mois aux États-Unis)', en: 'English C1 (5 months in the US)' } },
     { k: { fr: 'Qualités', en: 'Strengths' }, v: { fr: 'Esprit d’analyse, autonomie, travail en équipe, adaptabilité', en: 'Analytical mind, autonomy, teamwork, adaptability' } },
     { k: { fr: 'En dehors', en: 'Outside work' }, v: { fr: 'Rugby, piano, moto, tennis, musculation, padel', en: 'Rugby, piano, motorcycling, tennis, fitness, padel' } },
   ],
